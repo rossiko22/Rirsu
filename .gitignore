@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+*.egg
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+src/env/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local tooling
+.vscode/
+.idea/
+
+# External clones
+literature_model/neuralforecast/
+
+# Archives
+*.zip
+*.tar.gz
+
+# Logs
+*.log

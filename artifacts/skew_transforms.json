@@ -1,0 +1,35 @@
+{
+  "PM10": {
+    "method": "log1p"
+  },
+  "PM2.5": {
+    "method": "log1p"
+  },
+  "rain": {
+    "method": "yeo-johnson"
+  },
+  "wind_speed": {
+    "method": "yeo-johnson"
+  },
+  "PM10_lag1": {
+    "method": "yeo-johnson"
+  },
+  "PM10_lag3": {
+    "method": "yeo-johnson"
+  },
+  "PM10_lag24": {
+    "method": "yeo-johnson"
+  },
+  "PM10_roll_mean3": {
+    "method": "yeo-johnson"
+  },
+  "PM10_roll_std3": {
+    "method": "yeo-johnson"
+  },
+  "PM10_roll_mean24": {
+    "method": "yeo-johnson"
+  },
+  "PM10_roll_std24": {
+    "method": "yeo-johnson"
+  }
+}

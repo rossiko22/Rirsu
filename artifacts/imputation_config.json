@@ -1,0 +1,21 @@
+{
+  "numeric_columns": [
+    "PM10",
+    "PM2.5",
+    "temperature",
+    "rain",
+    "pressure",
+    "precipitation",
+    "wind_speed"
+  ],
+  "dropped_non_numeric_columns": [
+    "clouds",
+    "wind_direction"
+  ],
+  "methods": {
+    "numeric": "time_interpolation_then_ffill_bfill",
+    "non_numeric": "dropped"
+  },
+  "target_col": "PM10",
+  "datetime_col": "datetime"
+}

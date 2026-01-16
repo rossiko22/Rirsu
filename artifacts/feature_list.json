@@ -1,0 +1,22 @@
+[
+  "PM2.5",
+  "PM10_lag1",
+  "PM10_lag3",
+  "PM10_roll_mean24",
+  "PM10_lag24",
+  "PM10_roll_std24",
+  "month",
+  "pressure",
+  "temperature",
+  "PM10_roll_std3",
+  "day",
+  "month_cos",
+  "wind_speed",
+  "month_sin",
+  "precipitation",
+  "rain",
+  "weekday",
+  "hour",
+  "hour_cos",
+  "hour_sin"
+]

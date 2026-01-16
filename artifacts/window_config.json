@@ -1,0 +1,6 @@
+{
+  "time_delta_seconds": 3600.0,
+  "max_rows_week": 168,
+  "chosen_window_rows": 24,
+  "horizon": 1
+}

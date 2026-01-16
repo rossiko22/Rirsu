@@ -1,0 +1,10 @@
+{
+  "input_size": 24,
+  "horizon": 1,
+  "freq": "H",
+  "exog_count": 20,
+  "max_steps": 300,
+  "learning_rate": 0.001,
+  "training_time_seconds": 29.520588636398315,
+  "final_train_loss": null
+}
