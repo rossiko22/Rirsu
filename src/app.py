@@ -15,7 +15,7 @@ def predict() -> tuple:
     try:
         payload = request.get_json(force=True)
         validate_request(payload)
-        prediction = pipeline.predict(payload)
+        prediction = pipeline.predictAPI(payload)
         return jsonify({"prediction": float(prediction)}), 200
     except Exception as exc:  # noqa: BLE001
         return jsonify({"error": str(exc)}), 400

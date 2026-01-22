@@ -88,8 +88,8 @@ Requirement already satisfied: yarl<2.0,>=1.17.0 in ./src/env/lib/python3.12/sit
 Building wheels for collected packages: neuralforecast
   Building editable for neuralforecast (pyproject.toml): started
   Building editable for neuralforecast (pyproject.toml): finished with status 'done'
-  Created wheel for neuralforecast: filename=neuralforecast-3.1.4-0.editable-py3-none-any.whl size=11401 sha256=1f89aa5d1324a897730f6e4ecd6b8252b11b4f3c5f12ffa6ec925c04b2e41b27
-  Stored in directory: /tmp/pip-ephem-wheel-cache-_5ifxebb/wheels/a0/9d/a7/9665480bc63495aeb357151aa85338df66fc58f15d29a69523
+  Created wheel for neuralforecast: filename=neuralforecast-3.1.4-0.editable-py3-none-any.whl size=11401 sha256=a3fc522f262eb02a91f97433facbba65295e02e651810ba7e02f6947448a3fad
+  Stored in directory: /tmp/pip-ephem-wheel-cache-_m4gomjk/wheels/a0/9d/a7/9665480bc63495aeb357151aa85338df66fc58f15d29a69523
 Successfully built neuralforecast
 Installing collected packages: neuralforecast
   Attempting uninstall: neuralforecast
@@ -104,9 +104,9 @@ Seed set to 1
   warnings.warn(
 GPU available: False, used: False
 TPU available: False, using: 0 TPU cores
-2026-01-17 00:45:05.629931: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+2026-01-22 10:45:46.495051: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
 To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
-2026-01-17 00:45:06.414224: W tensorflow/compiler/tf2tensorrt/utils/py_utils.cc:38] TF-TRT Warning: Could not find TensorRT
+2026-01-22 10:45:47.279077: W tensorflow/compiler/tf2tensorrt/utils/py_utils.cc:38] TF-TRT Warning: Could not find TensorRT
 ┏━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━┳━━━━━━━┓
 ┃   ┃ Name         ┃ Type          ┃ Params ┃ Mode  ┃ FLOPs ┃
 ┡━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━━╇━━━━━━━┩
@@ -123,7 +123,7 @@ Modules in train mode: 34
 Modules in eval mode: 0                                                                                                                                                                                                                      
 Total FLOPs: 0                                                                                                                                                                                                                               
 `Trainer.fit` stopped: `max_steps=50` reached.
-Epoch 49/-2 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1/1 0:00:00 • 0:00:00 0.00it/s v_num: 19.000 train_loss_step: 18.663 train_loss_epoch: 18.663
+Epoch 49/-2 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1/1 0:00:00 • 0:00:00 0.00it/s v_num: 65.000 train_loss_step: 18.663 train_loss_epoch: 18.663
 /home/unknown/Desktop/rirsu-proekt/src/env/lib/python3.12/site-packages/utilsforecast/processing.py:378: FutureWarning: 'M' is deprecated and will be removed in a future version, please use 'ME' instead.
   freq = pd.tseries.frequencies.to_offset(freq)
 /home/unknown/Desktop/rirsu-proekt/src/env/lib/python3.12/site-packages/utilsforecast/processing.py:434: FutureWarning: 'M' is deprecated and will be removed in a future version, please use 'ME' instead.

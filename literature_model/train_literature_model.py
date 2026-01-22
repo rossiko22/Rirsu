@@ -9,6 +9,9 @@ import pandas as pd
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT_DIR))
+NF_REPO_DIR = ROOT_DIR / "literature_model" / "neuralforecast"
+if NF_REPO_DIR.exists():
+    sys.path.insert(0, str(NF_REPO_DIR))
 
 try:
     from neuralforecast import NeuralForecast

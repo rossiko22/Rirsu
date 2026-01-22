@@ -5,6 +5,6 @@
   "exog_count": 20,
   "max_steps": 300,
   "learning_rate": 0.001,
-  "training_time_seconds": 29.520588636398315,
+  "training_time_seconds": 24.393697261810303,
   "final_train_loss": null
 }

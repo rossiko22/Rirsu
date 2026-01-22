@@ -88,3 +88,59 @@ class InferencePipeline:
 
         prediction = self.model.predict(x, verbose=0).reshape(-1)[0]
         return float(prediction)
+
+    def predictAPI(self, payload: Dict[str, Any]) -> float:
+        if "sequence" not in payload:
+            raise ValueError("payload must include sequence")
+        sequence = payload["sequence"]
+        self._validate_sequence(sequence)
+
+        df = pd.DataFrame(sequence)
+        datetime_col = self.imputation_config.get("datetime_col", "datetime")
+        target_col = self.imputation_config.get("target_col", "pm10")
+
+        df = df.rename(columns={"timestamp": datetime_col})
+        df[datetime_col] = pd.to_datetime(df[datetime_col], errors="coerce")
+        if df[datetime_col].isna().any():
+            raise ValueError("invalid timestamp format")
+
+        df = df.sort_values(datetime_col).reset_index(drop=True)
+
+        # Imputation and feature engineering (same as training)
+        df_imputed, _ = impute_missing_values(df, datetime_col)
+        df_features = engineer_features(
+            df_imputed,
+            datetime_col=datetime_col,
+            target_col=target_col,
+            lags=config.DEFAULT_FEATURE_LAGS,
+            roll_windows=config.DEFAULT_ROLL_WINDOWS,
+        )
+        df_features = fill_engineered_nans(df_features, datetime_col)
+
+        # Apply saved skew transforms
+        df_corrected = self._apply_saved_skew(df_features)
+
+        # Select and scale features
+        features = df_corrected[self.feature_list]
+        scaled = self.scaler.transform(features)
+
+        window = int(self.window_config["chosen_window_rows"])
+        x = scaled[-window:]
+        x = np.expand_dims(x, axis=0)
+
+        # Predict in transformed space
+        prediction = self.model.predict(x, verbose=0).reshape(-1)[0]
+
+        # Inverse transform target (PM10) back to real scale
+        spec = self.skew_transforms.get(target_col)
+        if spec:
+            method = spec.get("method")
+            if method == "log1p":
+                prediction = np.expm1(prediction)
+            elif method == "yeo-johnson":
+                transformer = self.skew_transformers.get(target_col)
+                if transformer is None:
+                    raise ValueError(f"Missing transformer for {target_col}")
+                prediction = transformer.inverse_transform([[prediction]])[0, 0]
+
+        return float(prediction)

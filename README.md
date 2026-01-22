@@ -3,6 +3,25 @@
 ## Overview
 This project trains a recurrent neural network (LSTM) to forecast PM10 1-step ahead using a causal, windowed time-series pipeline. It exposes a Flask API with a `/predict` endpoint and includes Docker packaging.
 
+## Quickstart (required flow)
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+
+## Run API locally
+
+```bash
+python -m src.app
+```
+## Run the app flow
+python3 src/app.py
+python3 run_application.py
+```
+
+Then open and review `PM10_Presentation_Notebook.ipynb` for the end-to-end overview (data prep, modeling, metrics, API, Docker, and bonus model).
+
 ## Setup
 
 ```bash
